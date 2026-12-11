@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d16"><meta name="description" content="StockBot AI shopping dashboard">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>StockBot AI</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">S</div><div><b>StockBot <span>AI</span></b><small>SHOPPING COMMAND CENTER</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav id="nav">
+    <button class="nav-item active" data-page="home"><i>⌂</i>Overview</button>
+    <button class="nav-item" data-page="products"><i>▦</i>Products <em id="productCount">0</em></button>
+    <button class="nav-item" data-page="bots"><i>◉</i>Shopping bots</button>
+    <button class="nav-item" data-page="compare"><i>⇄</i>Price comparison</button>
+    <button class="nav-item" data-page="stores"><i>▣</i>Stores</button>
+    <button class="nav-item" data-page="assistants"><i>✳</i>AI assistants</button>
+    <button class="nav-item" data-page="history"><i>◷</i>Purchase history</button>
+    <button class="nav-item" data-page="alerts"><i>♧</i>Notifications</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="connection"><span class="pulse"></span><div><b>Local workspace</b><small>Your data stays on this device</small></div></div><button class="nav-item" data-page="settings"><i>⚙</i>Settings</button></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> <b id="pageName">Overview</b></div><div class="top-actions"><span class="local-pill">● LOCAL MODE</span><button class="icon-btn" id="notifyBtn" title="Enable browser notifications">♧</button><div class="avatar">SB</div></div></header>
+<section class="content">
+<div class="page-head"><div><div class="eyebrow" id="eyebrow">YOUR SHOPPING COMMAND CENTER</div><h1 id="heading">Good shopping starts here.</h1><p id="subheading">Track products, organize bots, and keep every deal in view.</p></div><button class="primary" id="addTop">＋ Add product</button></div>
+<div id="pageContent"></div>
+<footer>StockBot AI <span>•</span> Local-first edition <span>•</span> Retailer integrations are opt-in and must be authorized.</footer>
+</section></main></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">PRODUCT TRACKER</div><h2>Add a product</h2></div><button class="icon-btn" id="closeModal">✕</button></div>
+<form id="productForm"><label>Product name<input required name="name" placeholder="e.g. NVIDIA GeForce RTX 5080"></label><div class="two"><label>Store<select name="store" id="storeSelect"></select></label><label>Product category<input name="category" placeholder="Electronics, gaming, home…"></label></div>
+<label>Product or listing URL<input name="url" type="url" placeholder="https://…"></label><div class="two"><label>Target price (USD)<input name="target" type="number" min="0" step=".01" placeholder="Optional"></label><label>Maximum spend (USD)<input name="maxSpend" type="number" min="0" step=".01" placeholder="Optional"></label></div>
+<div class="two"><label>Quantity wanted<input name="qty" type="number" min="1" max="999" value="1"></label><label>Purchase mode<select name="mode"><option value="notify">Notify me only</option><option value="assist">Assisted checkout (confirmation)</option><option value="auto">Automatic buying (integration required)</option></select></label></div>
+<label class="check"><input type="checkbox" name="enabled" checked> Enable monitoring for this product</label><p class="hint">Without an authorized store integration, this is a saved watchlist entry—not a live stock feed or purchase authorization.</p><button class="primary full" type="submit">Save product</button></form></div></div>
+<script src="app.js"></script>
+</body></html>

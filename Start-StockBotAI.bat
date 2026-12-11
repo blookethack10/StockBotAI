@@ -1,0 +1,13 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+where py >nul 2>nul
+if errorlevel 1 (
+  echo Python was not found.
+  echo Install Python from https://www.python.org/downloads/windows/
+  echo During setup, enable "Add Python to PATH".
+  pause
+  exit /b 1
+)
+start "" http://localhost:8000
+py -m http.server 8000
